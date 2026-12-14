@@ -9,7 +9,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/css/main.css?v=5.0">
+<link rel="stylesheet" href="assets/css/main.css?v=5.1">
 </head>
 <body>
 
@@ -21,6 +21,7 @@
     <a class="nav-link" data-page="page-level-test" onclick="router.go('/level-test')">水平测试</a>
     <a class="nav-link" data-page="page-exam" onclick="router.go('/exam')">模拟考试</a>
     <a class="nav-link" data-page="page-wrong-answers" onclick="router.go('/wrong-answers')">错题本</a>
+    <a class="nav-link" data-page="page-resources" onclick="router.go('/resources')">学习资源</a>
     <a class="nav-link" data-page="page-planner" onclick="router.go('/planner')">学习计划</a>
     <a class="nav-link" data-page="page-settings" onclick="router.go('/settings')">设置</a>
   </div>
@@ -205,6 +206,15 @@
   </div>
 </div>
 
+<!-- RESOURCES -->
+<div id="page-resources" class="page">
+  <div class="container">
+    <h2 style="margin-bottom:6px">学习资源</h2>
+    <p class="text-muted" style="font-size:13px;margin-bottom:14px">华为官方书籍、视频课程与认证入口 — 配合题库使用，查漏补缺</p>
+    <div id="res-body"></div>
+  </div>
+</div>
+
 <!-- SETTINGS -->
 <div id="page-settings" class="page">
   <div class="container">
@@ -251,7 +261,7 @@
         📝 每题附基础解答 · 错题自动收录 · 按官方考纲知识域加权抽题<br>
         ⚡ 纯前端，node server.js 即可本地运行
       </p>
-      <p style="font-size:12px;color:var(--text-muted);margin-top:8px">v5.0-huawei · 基于 NetLearner（MIT License）改造</p>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:8px">v5.1-huawei · 基于 NetLearner（MIT License）改造</p>
     </div>
   </div>
 </div>
@@ -270,11 +280,12 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="assets/js/storage.js?v=5.0"></script>
-<script src="assets/js/router.js?v=5.0"></script>
-<script src="assets/js/exam-engine.js?v=5.0"></script>
-<script src="assets/js/wrong-answer-service.js?v=5.0"></script>
-<script src="assets/js/planner-generator.js?v=5.0"></script>
-<script src="assets/js/app.js?v=5.0"></script>
+<script src="assets/js/storage.js?v=5.1"></script>
+<script src="assets/js/router.js?v=5.1"></script>
+<script src="assets/js/exam-engine.js?v=5.1"></script>
+<script src="assets/js/wrong-answer-service.js?v=5.1"></script>
+<script src="assets/js/planner-generator.js?v=5.1"></script>
+<script src="assets/js/resources.js?v=5.1"></script>
+<script src="assets/js/app.js?v=5.1"></script>
 </body>
 </html>

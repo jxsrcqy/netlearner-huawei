@@ -3,7 +3,7 @@
  *
  * 版本号用于缓存爆破
  */
-const APP_VER = 'v5.0-huawei-20261214';
+const APP_VER = 'v5.1-huawei-20261214';
 
 const TRACKS = {
   datacom: { name: '数通 Datacom', short: '数通' },
@@ -104,6 +104,7 @@ window.addEventListener('page-change', (e) => {
   if (page === 'page-result') renderResult();
   if (page === 'page-planner') renderPlan();
   if (page === 'page-practice') resetPracticeSetup();
+  if (page === 'page-resources') renderResources();
 
   if (page === 'page-exam' && params.get('file')) {
     loadExam(params.get('file'));
@@ -1014,6 +1015,75 @@ function finishPractice() {
 /* ============================================================
    WRONG ANSWERS
    ============================================================ */
+
+/* ============================================================
+   RESOURCES（学习资源：华为官方书籍 / 视频 / 认证页）
+   ============================================================ */
+
+function renderResources() {
+  const box = document.getElementById('res-body');
+  const R = window.HW_RESOURCES;
+  if (!box) return;
+  if (!R) {
+    box.innerHTML = '<div class="empty"><div class="icon">📚</div><p>资源数据未加载</p></div>';
+    return;
+  }
+
+  const entryCard = (e) => `
+    <a class="res-entry" href="${e.u}" target="_blank" rel="noopener">
+      <div class="res-entry-top"><span class="res-tag tag-${e.tag === '视频' ? 'video' : e.tag === '书籍' ? 'book' : 'doc'}">${e.tag}</span><span class="res-entry-go">↗</span></div>
+      <div class="res-entry-t">${e.t}</div>
+      <div class="res-entry-d">${e.d}</div>
+    </a>`;
+
+  const certRow = (c) => `
+    <a class="res-link-row" href="${c.u}" target="_blank" rel="noopener">
+      <span class="res-ico">🎓</span>
+      <div class="res-row-main"><div class="res-row-t">${c.t}</div><div class="res-row-d">${c.d || ''}</div></div>
+      <span class="res-row-go">打开官网 →</span>
+    </a>`;
+
+  const bookRow = (b) => {
+    const inner = `
+      <div class="res-row-main"><div class="res-row-t">${b.t}</div><div class="res-row-d">${b.m || ''}</div></div>
+      ${b.u ? '<span class="res-row-go">官方详情 →</span>' : '<span class="res-row-go muted">馆藏书目</span>'}`;
+    return b.u
+      ? `<a class="res-book" href="${b.u}" target="_blank" rel="noopener">${inner}</a>`
+      : `<div class="res-book static">${inner}</div>`;
+  };
+
+  const videoRow = (v) => `
+    <a class="res-link-row res-video" href="${v.u}" target="_blank" rel="noopener">
+      <span class="res-ico res-play">▶</span>
+      <div class="res-row-main"><div class="res-row-t">${v.t}</div><div class="res-row-d">${v.d || ''}</div></div>
+      <span class="res-row-go">去学习 →</span>
+    </a>`;
+
+  const trackHtml = (key) => {
+    const tr = R.tracks[key];
+    if (!tr) return '';
+    return `
+      <section class="res-track res-track-${key}">
+        <div class="res-track-head">
+          <span class="res-track-name">${tr.name}</span>
+          <span class="res-track-sub">${tr.sub || ''}</span>
+        </div>
+        ${(tr.certs || []).length ? `<h4 class="res-h">官方认证与考纲</h4><div class="res-list">${tr.certs.map(certRow).join('')}</div>` : ''}
+        <h4 class="res-h">官方教材 · 华为 ICT 认证系列丛书</h4>
+        <div class="res-books">${(tr.books || []).map(bookRow).join('')}</div>
+        <h4 class="res-h">官方视频课程</h4>
+        <div class="res-list">${(tr.videos || []).map(videoRow).join('')}</div>
+      </section>`;
+  };
+
+  box.innerHTML = `
+    <div class="res-note">
+      <span>以下链接均来自华为官方站点（华为人才在线 e.huawei.com、华为 ICT 学院、华为人才在线公开课），点击将在新标签页打开。最后核对日期：${R.updated}。</span>
+      <span class="res-note-warn">提示：官方课程与教材版本会随认证改版更新（如 HCIA-Datacom V2.0），学习前请以认证详情页的最新考纲为准。</span>
+    </div>
+    <div class="res-entry-grid">${(R.official || []).map(entryCard).join('')}</div>
+    ${TRACK_KEYS.map(trackHtml).join('')}`;
+}
 
 function renderWA() {
   const dom = document.getElementById('wa-dom')?.value || '';

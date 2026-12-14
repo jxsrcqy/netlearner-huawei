@@ -42,6 +42,7 @@ router.register('/level-test', 'page-level-test');
 router.register('/exam', 'page-exam');
 router.register('/result', 'page-result');
 router.register('/wrong-answers', 'page-wrong-answers');
+router.register('/resources', 'page-resources');
 router.register('/planner', 'page-planner');
 router.register('/settings', 'page-settings');
 router.register('/about', 'page-about');

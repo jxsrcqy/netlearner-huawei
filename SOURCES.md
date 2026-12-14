@@ -26,7 +26,21 @@
 4. **考纲权重**：`questions/index.json` 中各 target 的 `weightings` 为官方考试知识域占比，缺失知识域时在构建阶段归并，权重和归一化为 1.0。
 5. **自编题**：均标注 `"source": "self"` / `"self-cloud"` 等，可在题目对象的 `source` 字段区分。
 
-## 三、免责声明
+## 三、官方学习资源来源
+
+“学习资源”页（`assets/js/resources.js`）中的外部链接全部来自华为官方站点，2026-12-14 逐条核对可访问：
+
+- **华为人才在线**：`https://e.huawei.com/cn/talent`
+- **华为职业认证全景**：`https://e.huawei.com/cn/talent/cert/#/careerCert`
+- **在线学习（课程搜索）**：`https://e.huawei.com/cn/talent/#/search?navType=learningNavKey`
+- **华为 ICT 学院**：`https://e.huawei.com/cn/talent/ict-academy/#/home`
+- **华为 ICT 系列书籍官方书单**：`https://e.huawei.com/cn/talent/news/#/details?consultationId=2571`（各单书详情页为 `consultationId` 不同的同域名页面）
+- **官方认证详情页**：HCIA-Datacom V2.0（`certifiedProductId=1307`）、HCIA-Security V4.0（`certifiedProductId=603`）
+- **华为人才在线公开课**：`https://appwoyaa7bo9825.h5.xiaoeknow.com/`（官方小鹅通店铺，含 Datacom 系列公开课、HCIA-Security、HCIA-Cloud Computing 在线课程）
+
+书籍的书名、出版社、ISBN 与出版时间摘自官方书单页及各书官网详情页；官方课程可能对应旧版本（如 HCIA-Security V3.0、HCIA-Cloud Computing V4.0），仅作辅助学习，请以官网最新考纲为准。
+
+## 四、免责声明
 
 - 本工具为非商业性的个人学习辅助工具，与华为技术有限公司无任何关联，华为、HCIA、HCIP、HCIE 等名称与商标归华为技术有限公司所有。
 - 第三方题库来自公开 GitHub 仓库，其版权归各仓库作者所有；本工具仅做格式转换与整理，未用于任何商业用途。
